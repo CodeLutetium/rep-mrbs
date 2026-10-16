@@ -114,10 +114,11 @@ func IsBookingValid(booking *models.Booking) bool {
 	loc, _ := time.LoadLocation("Asia/Singapore")
 
 	now := time.Now().In(loc)
-	daysToSaturday := int(time.Saturday - now.Weekday())
-	targetSaturday := now.AddDate(0, 0, daysToSaturday)
+	daysToSunday := int(time.Saturday-now.Weekday()) + 1
+	targetSunday := now.AddDate(0, 0, daysToSunday)
 
-	cutoff := time.Date(targetSaturday.Year(), targetSaturday.Month(), targetSaturday.Day()+1, 0, 0, 0, 0, loc)
+	// Cutoff is EOD of next Sunday (Monday 2am)
+	cutoff := time.Date(targetSunday.Year(), targetSunday.Month(), targetSunday.Day()+1, 2, 0, 0, 0, loc)
 
 	return booking.StartTime.Before(cutoff)
 }

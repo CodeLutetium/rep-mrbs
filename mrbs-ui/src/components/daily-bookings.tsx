@@ -145,10 +145,13 @@ export default function DailyBookings({ currDate }: { currDate: Dayjs }) {
     if (user && user.level >= UserRoleLevel.Admin)
       return true;
 
-    // Only allow bookings till Saturday EOD
-    let cutoff = dayjs().day(6).endOf('day')
+    // Only allow bookings till Sunday EOD
+    const daysToSunday = 7 - dayjs().day()
 
-    return !slotTime.isAfter(cutoff)
+    // Monday 2am
+    const cutoff = dayjs().add(daysToSunday + 1, 'day').set('hour', 2).startOf('hour')
+
+    return slotTime.isBefore(cutoff)
   }
 
   const handleSlotClick = (room: Room, time: Dayjs) => {
