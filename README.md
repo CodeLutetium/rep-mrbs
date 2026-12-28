@@ -1,6 +1,6 @@
 # REP Meeting Room Booking System (MRBS)
 
-This repository contains the source code for the updated REP Meeting Room Booking System (MRBS). The website link is [here](https://rep-mrbs-1.fly.dev).
+This repository contains the source code for the updated REP Meeting Room Booking System (MRBS). The website link is [here](https://rep-mrbs.fly.dev).
 
 ## Folders
 | Folder | Purpose |
